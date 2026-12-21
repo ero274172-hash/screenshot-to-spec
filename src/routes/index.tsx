@@ -1,23 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowRight,ArrowUpRight,ShieldCheck,Sparkles,CheckCircle2 } from 'lucide-react';
+import { catalogOptions,meta } from '@/lib/marketplace';
+import { SearchBar,CategoryTiles,ProviderCard,HowItWorks } from '@/features/catalog';
+import { Button } from '@/components/ui/button';
+import { PageError,PageNotFound } from '@/components/states';
+import hero from '@/assets/hero.asset.json';
+export const Route=createFileRoute('/')({head:()=>meta('Les talents sont tout près','Trouvez le bon professionnel près de chez vous en Côte d’Ivoire. Beauté, photographie, coaching et bien plus.'),loader:({context})=>context.queryClient.ensureQueryData(catalogOptions()),component:Home,errorComponent:PageError,notFoundComponent:PageNotFound});
+function Home(){const {data}=useSuspenseQuery(catalogOptions());const available=data.providers.filter(p=>p.availability==='available');return <><section className="hero"><div className="page-wrap"><div className="hero-grid"><div><span className="eyebrow">LES BELLES RENCONTRES FONT LES BELLES PRESTATIONS</span><h1>Le bon talent,<br/>tout près de <em>vous.</em></h1><p className="hero-description">Des professionnels passionnés, des services qui vous ressemblent. Trouvez la personne qui fera la différence.</p><div className="trust-row"><ShieldCheck size={18}/><span>Des profils détaillés</span><span>·</span><span>Un contact direct</span><span>·</span><span>En toute confiance</span></div></div><div className="hero-photo"><img src={hero.url} alt="Une coiffeuse professionnelle au travail dans un salon chaleureux" fetchPriority="high"/><div className="hero-dot"><Sparkles size={28} strokeWidth={1.4}/></div><div className="photo-note"><CheckCircle2 size={29} strokeWidth={1.4}/><div><strong>Le savoir-faire, à visage humain.</strong><span className="text-muted-foreground">Rencontrez votre prochain professionnel.</span></div></div></div></div><SearchBar/><div className="suggestions"><span>Envie d’un coup de pouce ?</span><Link to="/categorie/$slug" params={{slug:'coiffure-beaute'}}>Coiffure</Link><Link to="/categorie/$slug" params={{slug:'photo-video'}}>Photographie</Link><Link to="/categorie/$slug" params={{slug:'sport-coaching'}}>Coaching sportif</Link></div></div></section><section className="category-section"><div className="page-wrap"><div className="section-heading"><div><span className="eyebrow">À CHAQUE ENVIE, SON EXPERT</span><h2 className="section-title">Que pouvons-nous faire pour vous ?</h2></div><Link to="/explorer">Toutes les catégories <ArrowRight size={15}/></Link></div><CategoryTiles categories={data.categories}/></div></section><section className="talents-section"><div className="page-wrap"><div className="section-heading"><div><span className="eyebrow">DU TALENT, ET BIEN PLUS</span><h2 className="section-title">Des professionnels à découvrir</h2></div><Link to="/explorer">Explorer tous les talents <ArrowRight size={15}/></Link></div><div className="provider-grid">{data.providers.slice(0,4).map(p=><ProviderCard key={p.id} provider={p} category={data.categories.find(c=>c.id===p.category_id)}/>)}</div><p className="text-[10px] text-muted-foreground mt-4">Les profils portant la mention « Démo » sont fictifs et illustrent la plateforme. Aucun avis ou succès commercial n’est simulé.</p></div></section><HowItWorks/><section className="talents-section pt-10"><div className="page-wrap"><div className="section-heading"><div><span className="eyebrow">LE BON MOMENT, C’EST MAINTENANT</span><h2 className="section-title">Disponibles pour vos projets</h2></div><Link to="/explorer" search={{available:true}}>Trouver un professionnel <ArrowRight size={15}/></Link></div><div className="provider-grid">{available.slice(0,4).map(p=><ProviderCard key={p.id} provider={p} category={data.categories.find(c=>c.id===p.category_id)}/>)}</div></div></section><div className="page-wrap pro-banner"><div><h2>Votre talent mérite d’être rencontré.</h2><p>Présentez votre savoir-faire et rapprochez-vous de vos prochains clients.</p></div><Button asChild><Link to="/inscription">Créer mon profil professionnel <ArrowUpRight size={16}/></Link></Button></div></>;}

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use TanStack Start file routes with React Query for public catalogue reads; keep database reads behind server functions so SSR and navigation share one path.
+- Lovable Cloud stores application data; enforce ownership and administrative roles through PostgreSQL RLS, never client state.
+- Organize marketplace UI under src/features and shared layout under src/components; this separates public discovery from account management.
+- Payments must not activate paid entitlements until a verified provider event is applied; missing merchant setup is an explicit blocked state.

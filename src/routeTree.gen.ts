@@ -10,33 +10,337 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ConditionsRouteImport } from './routes/conditions'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ConnexionRouteImport } from './routes/connexion'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as FavorisRouteImport } from './routes/favoris'
+import { Route as InscriptionRouteImport } from './routes/inscription'
+import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
+import { Route as OffresRouteImport } from './routes/offres'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SecuriteRouteImport } from './routes/securite'
+import { Route as CategorieSlugRouteImport } from './routes/categorie.$slug'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardAbonnementRouteImport } from './routes/dashboard.abonnement'
+import { Route as DashboardAnnoncesRouteImport } from './routes/dashboard.annonces'
+import { Route as DashboardAvisRouteImport } from './routes/dashboard.avis'
+import { Route as DashboardDisponibilitesRouteImport } from './routes/dashboard.disponibilites'
+import { Route as DashboardParametresRouteImport } from './routes/dashboard.parametres'
+import { Route as DashboardProfilRouteImport } from './routes/dashboard.profil'
+import { Route as DashboardServicesRouteImport } from './routes/dashboard.services'
+import { Route as DashboardStatistiquesRouteImport } from './routes/dashboard.statistiques'
+import { Route as DashboardTarifsRouteImport } from './routes/dashboard.tarifs'
+import { Route as ProfilUsernameRouteImport } from './routes/profil.$username'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsRoute = ConditionsRouteImport.update({
+  id: '/conditions',
+  path: '/conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnexionRoute = ConnexionRouteImport.update({
+  id: '/connexion',
+  path: '/connexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorerRoute = ExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavorisRoute = FavorisRouteImport.update({
+  id: '/favoris',
+  path: '/favoris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
+  id: '/mot-de-passe-oublie',
+  path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffresRoute = OffresRouteImport.update({
+  id: '/offres',
+  path: '/offres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecuriteRoute = SecuriteRouteImport.update({
+  id: '/securite',
+  path: '/securite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorieSlugRoute = CategorieSlugRouteImport.update({
+  id: '/categorie/$slug',
+  path: '/categorie/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAbonnementRoute = DashboardAbonnementRouteImport.update({
+  id: '/abonnement',
+  path: '/abonnement',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAnnoncesRoute = DashboardAnnoncesRouteImport.update({
+  id: '/annonces',
+  path: '/annonces',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAvisRoute = DashboardAvisRouteImport.update({
+  id: '/avis',
+  path: '/avis',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardDisponibilitesRoute = DashboardDisponibilitesRouteImport.update({
+  id: '/disponibilites',
+  path: '/disponibilites',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardParametresRoute = DashboardParametresRouteImport.update({
+  id: '/parametres',
+  path: '/parametres',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProfilRoute = DashboardProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardServicesRoute = DashboardServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardStatistiquesRoute = DashboardStatistiquesRouteImport.update({
+  id: '/statistiques',
+  path: '/statistiques',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardTarifsRoute = DashboardTarifsRouteImport.update({
+  id: '/tarifs',
+  path: '/tarifs',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const ProfilUsernameRoute = ProfilUsernameRouteImport.update({
+  id: '/profil/$username',
+  path: '/profil/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/conditions': typeof ConditionsRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/connexion': typeof ConnexionRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/explorer': typeof ExplorerRoute
+  '/favoris': typeof FavorisRoute
+  '/inscription': typeof InscriptionRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/offres': typeof OffresRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/securite': typeof SecuriteRoute
+  '/categorie/$slug': typeof CategorieSlugRoute
+  '/dashboard/abonnement': typeof DashboardAbonnementRoute
+  '/dashboard/annonces': typeof DashboardAnnoncesRoute
+  '/dashboard/avis': typeof DashboardAvisRoute
+  '/dashboard/disponibilites': typeof DashboardDisponibilitesRoute
+  '/dashboard/parametres': typeof DashboardParametresRoute
+  '/dashboard/profil': typeof DashboardProfilRoute
+  '/dashboard/services': typeof DashboardServicesRoute
+  '/dashboard/statistiques': typeof DashboardStatistiquesRoute
+  '/dashboard/tarifs': typeof DashboardTarifsRoute
+  '/profil/$username': typeof ProfilUsernameRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/conditions': typeof ConditionsRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/connexion': typeof ConnexionRoute
+  '/explorer': typeof ExplorerRoute
+  '/favoris': typeof FavorisRoute
+  '/inscription': typeof InscriptionRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/offres': typeof OffresRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/securite': typeof SecuriteRoute
+  '/categorie/$slug': typeof CategorieSlugRoute
+  '/dashboard/abonnement': typeof DashboardAbonnementRoute
+  '/dashboard/annonces': typeof DashboardAnnoncesRoute
+  '/dashboard/avis': typeof DashboardAvisRoute
+  '/dashboard/disponibilites': typeof DashboardDisponibilitesRoute
+  '/dashboard/parametres': typeof DashboardParametresRoute
+  '/dashboard/profil': typeof DashboardProfilRoute
+  '/dashboard/services': typeof DashboardServicesRoute
+  '/dashboard/statistiques': typeof DashboardStatistiquesRoute
+  '/dashboard/tarifs': typeof DashboardTarifsRoute
+  '/profil/$username': typeof ProfilUsernameRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/conditions': typeof ConditionsRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/connexion': typeof ConnexionRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/explorer': typeof ExplorerRoute
+  '/favoris': typeof FavorisRoute
+  '/inscription': typeof InscriptionRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
+  '/offres': typeof OffresRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/securite': typeof SecuriteRoute
+  '/categorie/$slug': typeof CategorieSlugRoute
+  '/dashboard/abonnement': typeof DashboardAbonnementRoute
+  '/dashboard/annonces': typeof DashboardAnnoncesRoute
+  '/dashboard/avis': typeof DashboardAvisRoute
+  '/dashboard/disponibilites': typeof DashboardDisponibilitesRoute
+  '/dashboard/parametres': typeof DashboardParametresRoute
+  '/dashboard/profil': typeof DashboardProfilRoute
+  '/dashboard/services': typeof DashboardServicesRoute
+  '/dashboard/statistiques': typeof DashboardStatistiquesRoute
+  '/dashboard/tarifs': typeof DashboardTarifsRoute
+  '/profil/$username': typeof ProfilUsernameRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/conditions'
+    | '/confidentialite'
+    | '/connexion'
+    | '/dashboard'
+    | '/explorer'
+    | '/favoris'
+    | '/inscription'
+    | '/mot-de-passe-oublie'
+    | '/offres'
+    | '/reset-password'
+    | '/securite'
+    | '/categorie/$slug'
+    | '/dashboard/abonnement'
+    | '/dashboard/annonces'
+    | '/dashboard/avis'
+    | '/dashboard/disponibilites'
+    | '/dashboard/parametres'
+    | '/dashboard/profil'
+    | '/dashboard/services'
+    | '/dashboard/statistiques'
+    | '/dashboard/tarifs'
+    | '/profil/$username'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/conditions'
+    | '/confidentialite'
+    | '/connexion'
+    | '/explorer'
+    | '/favoris'
+    | '/inscription'
+    | '/mot-de-passe-oublie'
+    | '/offres'
+    | '/reset-password'
+    | '/securite'
+    | '/categorie/$slug'
+    | '/dashboard/abonnement'
+    | '/dashboard/annonces'
+    | '/dashboard/avis'
+    | '/dashboard/disponibilites'
+    | '/dashboard/parametres'
+    | '/dashboard/profil'
+    | '/dashboard/services'
+    | '/dashboard/statistiques'
+    | '/dashboard/tarifs'
+    | '/profil/$username'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/conditions'
+    | '/confidentialite'
+    | '/connexion'
+    | '/dashboard'
+    | '/explorer'
+    | '/favoris'
+    | '/inscription'
+    | '/mot-de-passe-oublie'
+    | '/offres'
+    | '/reset-password'
+    | '/securite'
+    | '/categorie/$slug'
+    | '/dashboard/abonnement'
+    | '/dashboard/annonces'
+    | '/dashboard/avis'
+    | '/dashboard/disponibilites'
+    | '/dashboard/parametres'
+    | '/dashboard/profil'
+    | '/dashboard/services'
+    | '/dashboard/statistiques'
+    | '/dashboard/tarifs'
+    | '/profil/$username'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  ConditionsRoute: typeof ConditionsRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ConnexionRoute: typeof ConnexionRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  ExplorerRoute: typeof ExplorerRoute
+  FavorisRoute: typeof FavorisRoute
+  InscriptionRoute: typeof InscriptionRoute
+  MotDePasseOublieRoute: typeof MotDePasseOublieRoute
+  OffresRoute: typeof OffresRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SecuriteRoute: typeof SecuriteRoute
+  CategorieSlugRoute: typeof CategorieSlugRoute
+  ProfilUsernameRoute: typeof ProfilUsernameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +352,223 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions': {
+      id: '/conditions'
+      path: '/conditions'
+      fullPath: '/conditions'
+      preLoaderRoute: typeof ConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connexion': {
+      id: '/connexion'
+      path: '/connexion'
+      fullPath: '/connexion'
+      preLoaderRoute: typeof ConnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explorer': {
+      id: '/explorer'
+      path: '/explorer'
+      fullPath: '/explorer'
+      preLoaderRoute: typeof ExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoris': {
+      id: '/favoris'
+      path: '/favoris'
+      fullPath: '/favoris'
+      preLoaderRoute: typeof FavorisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mot-de-passe-oublie': {
+      id: '/mot-de-passe-oublie'
+      path: '/mot-de-passe-oublie'
+      fullPath: '/mot-de-passe-oublie'
+      preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offres': {
+      id: '/offres'
+      path: '/offres'
+      fullPath: '/offres'
+      preLoaderRoute: typeof OffresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/securite': {
+      id: '/securite'
+      path: '/securite'
+      fullPath: '/securite'
+      preLoaderRoute: typeof SecuriteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categorie/$slug': {
+      id: '/categorie/$slug'
+      path: '/categorie/$slug'
+      fullPath: '/categorie/$slug'
+      preLoaderRoute: typeof CategorieSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/abonnement': {
+      id: '/dashboard/abonnement'
+      path: '/abonnement'
+      fullPath: '/dashboard/abonnement'
+      preLoaderRoute: typeof DashboardAbonnementRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/annonces': {
+      id: '/dashboard/annonces'
+      path: '/annonces'
+      fullPath: '/dashboard/annonces'
+      preLoaderRoute: typeof DashboardAnnoncesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/avis': {
+      id: '/dashboard/avis'
+      path: '/avis'
+      fullPath: '/dashboard/avis'
+      preLoaderRoute: typeof DashboardAvisRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/disponibilites': {
+      id: '/dashboard/disponibilites'
+      path: '/disponibilites'
+      fullPath: '/dashboard/disponibilites'
+      preLoaderRoute: typeof DashboardDisponibilitesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/parametres': {
+      id: '/dashboard/parametres'
+      path: '/parametres'
+      fullPath: '/dashboard/parametres'
+      preLoaderRoute: typeof DashboardParametresRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/profil': {
+      id: '/dashboard/profil'
+      path: '/profil'
+      fullPath: '/dashboard/profil'
+      preLoaderRoute: typeof DashboardProfilRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/services': {
+      id: '/dashboard/services'
+      path: '/services'
+      fullPath: '/dashboard/services'
+      preLoaderRoute: typeof DashboardServicesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/statistiques': {
+      id: '/dashboard/statistiques'
+      path: '/statistiques'
+      fullPath: '/dashboard/statistiques'
+      preLoaderRoute: typeof DashboardStatistiquesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/tarifs': {
+      id: '/dashboard/tarifs'
+      path: '/tarifs'
+      fullPath: '/dashboard/tarifs'
+      preLoaderRoute: typeof DashboardTarifsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/profil/$username': {
+      id: '/profil/$username'
+      path: '/profil/$username'
+      fullPath: '/profil/$username'
+      preLoaderRoute: typeof ProfilUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardAbonnementRoute: typeof DashboardAbonnementRoute
+  DashboardAnnoncesRoute: typeof DashboardAnnoncesRoute
+  DashboardAvisRoute: typeof DashboardAvisRoute
+  DashboardDisponibilitesRoute: typeof DashboardDisponibilitesRoute
+  DashboardParametresRoute: typeof DashboardParametresRoute
+  DashboardProfilRoute: typeof DashboardProfilRoute
+  DashboardServicesRoute: typeof DashboardServicesRoute
+  DashboardStatistiquesRoute: typeof DashboardStatistiquesRoute
+  DashboardTarifsRoute: typeof DashboardTarifsRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAbonnementRoute: DashboardAbonnementRoute,
+  DashboardAnnoncesRoute: DashboardAnnoncesRoute,
+  DashboardAvisRoute: DashboardAvisRoute,
+  DashboardDisponibilitesRoute: DashboardDisponibilitesRoute,
+  DashboardParametresRoute: DashboardParametresRoute,
+  DashboardProfilRoute: DashboardProfilRoute,
+  DashboardServicesRoute: DashboardServicesRoute,
+  DashboardStatistiquesRoute: DashboardStatistiquesRoute,
+  DashboardTarifsRoute: DashboardTarifsRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  ConditionsRoute: ConditionsRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ConnexionRoute: ConnexionRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  ExplorerRoute: ExplorerRoute,
+  FavorisRoute: FavorisRoute,
+  InscriptionRoute: InscriptionRoute,
+  MotDePasseOublieRoute: MotDePasseOublieRoute,
+  OffresRoute: OffresRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SecuriteRoute: SecuriteRoute,
+  CategorieSlugRoute: CategorieSlugRoute,
+  ProfilUsernameRoute: ProfilUsernameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

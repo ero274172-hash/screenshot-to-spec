@@ -1,0 +1,2 @@
+import { createFileRoute } from '@tanstack/react-router';import { Account } from '@/features/account';import { meta } from '@/lib/marketplace';import { PageError,PageNotFound } from '@/components/states';
+export const Route=createFileRoute('/dashboard/')({head:()=>meta('Vue d’ensemble','Votre espace professionnel Proche.'),component:()=> <Account section="index"/>,errorComponent:PageError,notFoundComponent:PageNotFound});

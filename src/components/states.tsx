@@ -1,0 +1,4 @@
+import { Link,useRouter,type ErrorComponentProps } from '@tanstack/react-router';
+import { Button } from './ui/button';
+export function PageError({reset}:ErrorComponentProps){const router=useRouter();return <div className="page-wrap py-24 text-center"><h1 className="section-title">Un petit contretemps.</h1><p className="my-5 text-muted-foreground">Nous n’avons pas pu charger ces informations. Veuillez réessayer.</p><Button onClick={()=>{void router.invalidate();reset();}}>Réessayer</Button></div>;}
+export function PageNotFound(){return <div className="page-wrap py-24 text-center"><h1 className="section-title">Ce talent reste à découvrir.</h1><p className="my-5">Cette page n’existe pas ou n’est plus publiée.</p><Button asChild><Link to="/explorer">Explorer les prestataires</Link></Button></div>;}
