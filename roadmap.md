@@ -1,8 +1,7 @@
-# Marketplace Proche
+# Marketplace Proche — démonstration sans backend
 
-- [ ] Catalogue public, recherche, profils et identité visuelle.
-- [ ] Comptes, profils privés, services, disponibilités et interactions persistantes.
-- [ ] Administration, statistiques réelles et offres d’abonnement.
-- [ ] Vérifications des parcours et permissions.
-- [ ] Paiements commerciaux : attend le pays d’immatriculation, les prix et un service compatible confirmé.
-- [ ] Documents juridiques définitifs : attend les informations de l’entreprise et leur validation.
+- [ ] Remplacer toutes les connexions Cloud par des données fictives locales.
+- [ ] Simuler les comptes client, prestataire et administrateur, sans identifiants réels.
+- [ ] Rendre interactifs profils, prestations, annonces, disponibilités, galerie, favoris, avis et modération.
+- [ ] Simuler les abonnements et statistiques, sans paiement ni envoi d’e-mail réel.
+- [ ] Vérifier les parcours complets, l’affichage mobile et l’absence de requêtes Cloud.
